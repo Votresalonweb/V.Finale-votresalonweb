@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Votre Salon Web — Sites web premium pour barbiers</title>
+  <meta name="description" content="Agence spécialisée dans la création de sites web pour barbiers et salons masculins. Design premium, mobile-first, réservation en ligne intégrée." />
+  <meta property="og:title" content="Votre Salon Web — Sites web premium pour barbiers" />
+  <meta property="og:description" content="Agence spécialisée dans la création de sites web pour barbiers et salons masculins. Réservation en ligne intégrée." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --background: #f5f2eb;
+      --foreground: #2b2d31;
+      --surface: #efece4;
+      --card: #ffffff;
+      --primary: #2b2d31;
+      --primary-hover: #7c8a9a;
+      --primary-foreground: #f5f2eb;
+      --muted: #ebe7de;
+      --muted-foreground: #5e646d;
+      --gold: #7c8a9a;
+      --border: #e3dfd5;
+      --font-display: "Fraunces", ui-serif, Georgia, serif;
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.08);
+      --shadow-elev: 0 1px 2px rgb(0 0 0 / 0.05), 0 20px 50px -20px rgb(0 0 0 / 0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-feature-settings: "ss01", "cv11";
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
+    a { text-decoration: none; }
+    em { font-style: italic; }
+
+    .container { margin: 0 auto; max-width: 80rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+    @media (min-width: 1024px) { .container { padding-left: 2.5rem; padding-right: 2.5rem; } }
+
+    /* ── NAV ── */
+    header {
+      position: fixed;
+      inset-inline: 0; top: 0;
+      z-index: 50;
+      transition: all 0.3s;
+    }
+    header.scrolled {
+      background: color-mix(in oklab, var(--background) 80%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+    }
+
+    .nav-inner {
+      margin: 0 auto;
+      display: flex;
+      height: 4rem;
+      max-width: 80rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+    }
+    @media (min-width: 1024px) { .nav-inner { padding: 0 2.5rem; } }
+
+    .nav-logo { display: flex; align-items: center; gap: 0.5rem; }
+    .nav-logo-mark {
+      display: grid;
+      height: 2rem; width: 2rem;
+      place-items: center;
+      border-radius: 0.375rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      color: var(--foreground);
+    }
+    .nav-logo-text { font-family: var(--font-display); font-size: 1.125rem; letter-spacing: -0.02em; }
+
+    .nav-links { display: none; align-items: center; gap: 2rem; }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .nav-links a { font-size: 0.875rem; color: var(--muted-foreground); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--foreground); }
+
+    .nav-cta {
+      display: none;
+      border-radius: 999px;
+      background: var(--primary);
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--primary-foreground);
+      transition: background 0.2s;
+    }
+    @media (min-width: 768px) { .nav-cta { display: inline-flex; } }
+    .nav-cta:hover { background: var(--primary-hover); }
+
+    .nav-burger {
+      display: grid;
+      height: 2.5rem; width: 2.5rem;
+      place-items: center;
+      border-radius: 0.375rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      color: var(--foreground);
+    }
+    @media (min-width: 768px) { .nav-burger { display: none; } }
+    .nav-burger svg { width: 16px; height: 16px; }
+
+    .mobile-menu { display: none; border-top: 1px solid var(--border); background: var(--background); }
+    .mobile-menu.open { display: block; }
+    @media (min-width: 768px) { .mobile-menu { display: none !important; } }
+    .mobile-menu-inner { margin: 0 auto; max-width: 80rem; display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.5rem; }
+    .mobile-menu-inner a { border-radius: 0.375rem; padding: 0.75rem 0.5rem; font-size: 0.875rem; color: var(--foreground); }
+    .mobile-menu-inner a:hover { background: var(--muted); }
+    .mobile-menu-cta { margin-top: 0.5rem; border-radius: 999px; background: var(--primary); padding: 0.75rem 1.25rem; text-align: center; font-size: 0.875rem; font-weight: 500; color: var(--primary-foreground) !important; }
+
+    /* ── HERO ── */
+    #top { position: relative; overflow: hidden; padding: 8rem 0 5rem; }
+    @media (min-width: 1024px) { #top { padding: 10rem 0 7rem; } }
+    #top::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(60% 50% at 50% 0%, color-mix(in oklab, var(--gold) 10%, transparent), transparent 70%);
+    }
+
+    .hero-grid {
+      margin: 0 auto; max-width: 80rem;
+      display: grid; align-items: center;
+      gap: 3.5rem; padding: 0 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 5rem; padding: 0 2.5rem; }
+    }
+
+    @keyframes fade-in-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in-up { animation: fade-in-up 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid var(--border); background: var(--card);
+      padding: 0.375rem 0.75rem; border-radius: 999px;
+      font-size: 0.75rem; color: var(--muted-foreground);
+    }
+    .hero-badge svg { width: 14px; height: 14px; color: var(--gold); }
+
+    .hero-title { margin-top: 1.5rem; font-size: 3rem; line-height: 1.05; letter-spacing: -0.02em; color: var(--foreground); }
+    @media (min-width: 640px) { .hero-title { font-size: 3.75rem; } }
+    @media (min-width: 1024px) { .hero-title { font-size: 4.5rem; } }
+
+    .hero-desc { margin-top: 1.5rem; max-width: 36rem; font-size: 1rem; color: var(--muted-foreground); text-wrap: pretty; }
+    @media (min-width: 640px) { .hero-desc { font-size: 1.125rem; } }
+
+    .hero-actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--primary); color: var(--primary-foreground);
+      padding: 0.875rem 1.5rem; border-radius: 999px;
+      font-size: 0.875rem; font-weight: 500; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary svg { width: 16px; height: 16px; }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid var(--border); background: var(--card); color: var(--foreground);
+      padding: 0.875rem 1.5rem; border-radius: 999px;
+      font-size: 0.875rem; font-weight: 500; transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: var(--muted); }
+    .btn-secondary svg { width: 16px; height: 16px; }
+
+    .hero-stats { margin-top: 3rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; }
+    .stat-value { font-family: var(--font-display); font-size: 1.5rem; color: var(--foreground); line-height: 1.2; }
+    .stat-label { margin-top: 0.125rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-foreground); }
+    .stat-divider { height: 2rem; width: 1px; background: var(--border); }
+
+    .hero-image-wrap { position: relative; overflow: hidden; border-radius: 1.5rem; border: 1px solid var(--border); background: var(--card); box-shadow: var(--shadow-elev); }
+    .hero-image-wrap img { aspect-ratio: 4/5; width: 100%; object-fit: cover; display: block; }
+    .hero-image-fade { position: absolute; inset-inline: 0; bottom: 0; height: 33%; background: linear-gradient(to top, rgb(0 0 0 / 0.4), transparent); }
+    .hero-image-card {
+      position: absolute; bottom: 1.25rem; left: 1.25rem; right: 1.25rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-radius: 1rem; border: 1px solid rgb(255 255 255 / 0.15);
+      background: rgb(0 0 0 / 0.3); padding: 0.75rem 1rem; color: #fff; backdrop-filter: blur(12px);
+    }
+    .hero-image-card .title { font-family: var(--font-display); font-size: 1rem; }
+    .hero-image-card .sub { font-size: 0.75rem; opacity: 0.8; }
+    .hero-image-status { border-radius: 999px; background: var(--gold); padding: 0.25rem 0.75rem; font-size: 11px; font-weight: 500; color: var(--primary-foreground); }
+
+    /* ── SECTION ── */
+    .block { padding: 6rem 0; }
+    @media (min-width: 1024px) { .block { padding: 8rem 0; } }
+
+    .surface { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
+
+    .eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); }
+
+    .h2 { margin-top: 0.75rem; font-size: 2.25rem; letter-spacing: -0.02em; color: var(--foreground); }
+    @media (min-width: 640px) { .h2 { font-size: 3rem; } }
+
+    .section-head { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
+    @media (min-width: 640px) { .section-head { flex-direction: row; align-items: flex-end; } }
+    .section-head .lead { max-width: 42rem; }
+    .section-head .aside { max-width: 28rem; font-size: 0.875rem; color: var(--muted-foreground); }
+
+    /* ── SERVICES (carte foncée) ── */
+    .services-title em {
+      font-family: var(--font-display); font-style: italic; font-weight: 500;
+      color: var(--gold);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in oklab, var(--gold) 45%, transparent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+    }
+
+    .service-card {
+      position: relative; margin: 3.5rem auto 0; display: flex; flex-direction: column;
+      overflow: hidden; border-radius: 1.5rem; border: 1px solid transparent;
+      background: var(--primary); padding: 2rem; color: var(--primary-foreground);
+      box-shadow: var(--shadow-elev); max-width: 56rem;
+    }
+    @media (min-width: 1024px) { .service-card { padding: 3rem; } }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0; z-index: 0; opacity: 0.6; pointer-events: none;
+      background: radial-gradient(50% 40% at 80% 0%, color-mix(in oklab, var(--gold) 28%, transparent), transparent 70%);
+    }
+    .service-card > .inner { position: relative; }
+    .service-eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); }
+    .service-name { margin-top: 0.75rem; font-family: var(--font-display); font-size: 1.875rem; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { .service-name { font-size: 2.25rem; } }
+    .service-price { margin-top: 1rem; font-family: var(--font-display); font-size: 2.25rem; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { .service-price { font-size: 3rem; } }
+    .service-price span { font-size: 1.125rem; font-family: var(--font-sans); font-weight: 400; color: color-mix(in oklab, var(--primary-foreground) 70%, transparent); }
+    .service-blurb { margin-top: 1rem; max-width: 42rem; font-size: 0.875rem; color: color-mix(in oklab, var(--primary-foreground) 75%, transparent); }
+    .service-divider { margin: 2rem 0; height: 1px; background: color-mix(in oklab, var(--primary-foreground) 15%, transparent); }
+    .service-features { display: grid; gap: 0.875rem; list-style: none; }
+    @media (min-width: 640px) { .service-features { grid-template-columns: 1fr 1fr; } }
+    .service-features li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.875rem; }
+    .service-check { margin-top: 0.125rem; display: grid; height: 1.25rem; width: 1.25rem; flex-shrink: 0; place-items: center; border-radius: 999px; background: var(--gold); color: var(--primary-foreground); }
+    .service-check svg { width: 12px; height: 12px; }
+    .service-features li span:last-child { color: color-mix(in oklab, var(--primary-foreground) 90%, transparent); }
+    .service-cta { margin-top: 2.5rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 999px; background: var(--gold); padding: 0.875rem 1.75rem; font-size: 0.875rem; font-weight: 500; color: var(--primary-foreground); transition: background 0.2s; }
+    .service-cta:hover { background: var(--primary-hover); }
+    .service-cta svg { width: 16px; height: 16px; }
+    .service-note { margin-top: 1.5rem; font-size: 0.75rem; color: color-mix(in oklab, var(--primary-foreground) 55%, transparent); }
+
+    /* ── PROCESS ── */
+    .process-grid { margin-top: 3.5rem; display: grid; gap: 1.5rem; }
+    @media (min-width: 768px) { .process-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .process-grid { grid-template-columns: repeat(5, 1fr); } }
+    .process-step { position: relative; border-radius: 1.5rem; border: 1px solid var(--border); background: var(--card); padding: 1.5rem; list-style: none; transition: box-shadow 0.3s; }
+    .process-step:hover { box-shadow: var(--shadow-soft); }
+    .process-top { display: flex; align-items: center; justify-content: space-between; }
+    .process-num { font-family: var(--font-display); font-size: 0.875rem; color: var(--gold); }
+    .process-line { height: 1px; width: 2.5rem; background: var(--border); }
+    .process-title { margin-top: 1.25rem; font-family: var(--font-display); font-size: 1.25rem; }
+    .process-desc { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted-foreground); }
+
+    /* ── WHY US ── */
+    .why-head { margin: 0 auto; max-width: 42rem; text-align: center; }
+    .why-grid { margin-top: 4rem; display: grid; gap: 1.5rem; }
+    @media (min-width: 640px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .why-grid { grid-template-columns: repeat(3, 1fr); } }
+    .why-card { border-radius: 1.5rem; border: 1px solid var(--border); background: var(--card); padding: 1.75rem; transition: transform 0.3s, box-shadow 0.3s; }
+    .why-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+    .why-icon { display: inline-grid; height: 2.75rem; width: 2.75rem; place-items: center; border-radius: 0.75rem; background: var(--muted); }
+    .why-icon svg { width: 20px; height: 20px; color: var(--foreground); transition: color 0.2s; }
+    .why-card:hover .why-icon svg { color: var(--gold); }
+    .why-title { margin-top: 1.25rem; font-family: var(--font-display); font-size: 1.25rem; }
+    .why-desc { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted-foreground); }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-grid { margin-top: 3.5rem; display: grid; gap: 1.5rem; }
+    @media (min-width: 768px) { .portfolio-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .portfolio-grid { grid-template-columns: repeat(3, 1fr); } }
+    .portfolio-item { position: relative; overflow: hidden; border-radius: 1.5rem; border: 1px solid var(--border); background: var(--card); }
+    .portfolio-item img { aspect-ratio: 4/5; width: 100%; object-fit: cover; display: block; transition: transform 0.7s; }
+    .portfolio-item:hover img { transform: scale(1.03); }
+    .portfolio-grad { position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.1) 50%, transparent); }
+    .portfolio-cap { position: absolute; inset-inline: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 1.25rem; color: #fff; }
+    .portfolio-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); }
+    .portfolio-name { margin-top: 0.25rem; font-family: var(--font-display); font-size: 1.125rem; }
+    .portfolio-type { font-size: 0.75rem; opacity: 0.8; }
+    .portfolio-foot { margin-top: 2.5rem; text-align: center; font-size: 0.875rem; color: var(--muted-foreground); }
+    .portfolio-foot a { color: var(--foreground); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* ── FAQ ── */
+    .faq-wrap { margin: 0 auto; max-width: 48rem; }
+    .faq-head { text-align: center; }
+    .faq-list { margin-top: 3.5rem; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 1.25rem 0; text-align: left; background: none; border: none; cursor: pointer; }
+    .faq-q span { padding-right: 1rem; font-family: var(--font-display); font-size: 1rem; color: var(--foreground); }
+    @media (min-width: 640px) { .faq-q span { font-size: 1.125rem; } }
+    .faq-chevron { flex-shrink: 0; width: 20px; height: 20px; color: var(--muted-foreground); transition: transform 0.3s; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-a { overflow: hidden; max-height: 0; opacity: 0; transition: max-height 0.3s, opacity 0.3s, padding 0.3s; }
+    .faq-item.open .faq-a { max-height: 24rem; padding-bottom: 1.25rem; opacity: 1; }
+    .faq-a p { max-width: 48rem; font-size: 0.875rem; line-height: 1.7; color: var(--muted-foreground); }
+
+    /* ── CTA ── */
+    #contact { position: relative; padding: 7rem 0; }
+    @media (min-width: 1024px) { #contact { padding: 9rem 0; } }
+    #contact::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(50% 40% at 50% 50%, color-mix(in oklab, var(--gold) 14%, transparent), transparent 70%);
+    }
+    .cta-inner { margin: 0 auto; max-width: 56rem; text-align: center; padding: 0 1.5rem; }
+    @media (min-width: 1024px) { .cta-inner { padding: 0 2.5rem; } }
+    .cta-title { margin-top: 1rem; font-size: 2.25rem; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { .cta-title { font-size: 3rem; } }
+    @media (min-width: 1024px) { .cta-title { font-size: 3.75rem; } }
+    .cta-desc { margin-top: 1.25rem; font-size: 1rem; color: var(--muted-foreground); }
+    .cta-actions { margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; }
+    .cta-note { margin-top: 2rem; font-size: 0.75rem; color: var(--muted-foreground); }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid var(--border); background: var(--card); }
+    .footer-inner { margin: 0 auto; max-width: 80rem; padding: 3.5rem 1.5rem; }
+    @media (min-width: 1024px) { .footer-inner { padding: 3.5rem 2.5rem; } }
+    .footer-top { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 2.5rem; }
+    @media (min-width: 768px) { .footer-top { flex-direction: row; align-items: center; } }
+    .footer-brand { display: flex; align-items: center; gap: 0.5rem; }
+    .footer-brand-mark { display: grid; height: 2rem; width: 2rem; place-items: center; border-radius: 0.375rem; border: 1px solid var(--border); background: var(--background); font-family: var(--font-display); font-size: 0.875rem; }
+    .footer-brand-name { font-family: var(--font-display); font-size: 1.125rem; letter-spacing: -0.02em; line-height: 1.2; }
+    .footer-brand-sub { font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted-foreground); }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; font-size: 0.875rem; color: var(--muted-foreground); }
+    .footer-nav a { color: var(--muted-foreground); }
+    .footer-nav a:hover { color: var(--foreground); }
+    .footer-email { font-size: 0.875rem; color: var(--foreground); text-decoration: underline; text-underline-offset: 4px; }
+    .footer-email:hover { color: var(--gold); }
+    .footer-hairline { margin-top: 2.5rem; height: 1px; background-image: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent); }
+    .footer-bottom { margin-top: 2rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.75rem; color: var(--muted-foreground); }
+    @media (min-width: 768px) { .footer-bottom { flex-direction: row; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header id="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo">
+        <span class="nav-logo-mark">V</span>
+        <span class="nav-logo-text">Votre Salon Web</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Processus</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="mailto:contact@votresalonweb.ca?subject=Consultation%20sans%20frais%20-%20Votre%20Salon%20Web&body=Bonjour%2C%0A%0AJe%20souhaite%20obtenir%20une%20consultation%20sans%20frais%20afin%20de%20discuter%20de%20mon%20projet%20de%20site%20web%20pour%20mon%20salon.%0A%0AJe%20comprends%20qu'il%20s'agit%20d'une%20discussion%20de%20projet%20sans%20engagement.%0A%0AInformations%20%3A%0A%0ANom%20du%20salon%20%3A%0ANom%20%3A%0AT%C3%A9l%C3%A9phone%20%3A%0AVille%20%3A%0A%0AMerci%20et%20au%20plaisir%20d'%C3%A9changer%20avec%20vous." class="nav-cta">Discuter de votre projet</a>
+      <button class="nav-burger" aria-label="Menu" onclick="toggleMenu()">
+        <svg id="burger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-inner">
+        <a href="#services" onclick="closeMenu()">Services</a>
+        <a href="#process" onclick="closeMenu()">Processus</a>
+        <a href="#realisations" onclick="closeMenu()">Réalisations</a>
+        <a href="#faq" onclick="closeMenu()">FAQ</a>
+        <a href="mailto:contact@votresalonweb.ca" onclick="closeMenu()" class="mobile-menu-cta">Discuter de votre projet</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top">
+    <div class="hero-grid">
+      <div class="fade-in-up">
+        <span class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+          Agence spécialisée — barbiers &amp; salons masculins
+        </span>
+        <h1 class="hero-title">Votre travail mérite d'être vu.</h1>
+        <p class="hero-desc">Mettez fin à la gestion des rendez-vous à la main, inspirez confiance grâce à vos réalisations et restez visible pour vos clients 24 h sur 24.</p>
+        <div class="hero-actions">
+          <a href="mailto:contact@votresalonweb.ca?subject=Consultation%20sans%20frais%20-%20Votre%20Salon%20Web&body=Bonjour%2C%0A%0AJe%20souhaite%20obtenir%20une%20consultation%20sans%20frais%20afin%20de%20discuter%20de%20mon%20projet%20de%20site%20web%20pour%20mon%20salon.%0A%0AJe%20comprends%20qu'il%20s'agit%20d'une%20discussion%20de%20projet%20sans%20engagement.%0A%0AInformations%20%3A%0A%0ANom%20du%20salon%20%3A%0ANom%20%3A%0AT%C3%A9l%C3%A9phone%20%3A%0AVille%20%3A%0A%0AMerci%20et%20au%20plaisir%20d'%C3%A9changer%20avec%20vous." class="btn-primary">
+            Discuter de votre projet
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#services" class="btn-secondary">Voir nos services</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <p class="stat-value">Moins de gestion quotidienne</p>
+            <p class="stat-label">Système de réservation automatisé</p>
+          </div>
+          <span class="stat-divider"></span>
+          <div>
+            <p class="stat-value">Ne perdez plus de clients hésitants</p>
+            <p class="stat-label">Montrez vos réalisations et convertissez plus de visiteurs en clients</p>
+          </div>
+          <span class="stat-divider"></span>
+          <div>
+            <p class="stat-value">24 h / 24</p>
+            <p class="stat-label">Visible pour vos clients</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="hero-image-wrap">
+          <img src="https://votresalonweb.lovable.app/assets/hero-salon-DySraVv9.jpg" alt="Intérieur de barbershop premium avec mobilier élégant et accents dorés" />
+          <div class="hero-image-fade"></div>
+          <div class="hero-image-card">
+            <div>
+              <p class="title">Maison du Barbier</p>
+              <p class="sub">Site livré en 12 jours</p>
+            </div>
+            <span class="hero-image-status">En ligne</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="block">
+    <div class="container">
+      <div class="section-head">
+        <div class="lead">
+          <p class="eyebrow">Nos services</p>
+          <h2 class="h2 services-title">Une formule complète, pensée pour les <em>salons de coiffure masculins</em>.</h2>
+        </div>
+        <p class="aside">Nous prenons le temps de comprendre votre image, votre clientèle et vos objectifs afin de créer une présence en ligne cohérente avec votre salon.</p>
+      </div>
+      <article class="service-card">
+        <div class="inner">
+          <p class="service-eyebrow">Offre principale</p>
+          <h3 class="service-name">Site web + réservation automatisée</h3>
+          <p class="service-price">149 $ <span>/ mois</span></p>
+          <p class="service-blurb">Une solution clé en main conçue pour les barbershops qui veulent réduire la gestion quotidienne, mettre leurs réalisations en valeur et permettre aux clients de réserver facilement en ligne.</p>
+          <div class="service-divider"></div>
+          <ul class="service-features">
+            <li><span class="service-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Site web professionnel</span></li>
+            <li><span class="service-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Réservation en ligne 24 h / 24</span></li>
+            <li><span class="service-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Hébergement inclus</span></li>
+            <li><span class="service-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Maintenance incluse</span></li>
+            <li><span class="service-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Modifications mineures incluses</span></li>
+            <li><span class="service-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Support technique inclus</span></li>
+            <li><span class="service-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Mise en ligne rapide</span></li>
+          </ul>
+          <a href="mailto:contact@votresalonweb.ca?subject=Consultation%20sans%20frais%20-%20Votre%20Salon%20Web&body=Bonjour%2C%0A%0AJe%20souhaite%20obtenir%20une%20consultation%20sans%20frais%20afin%20de%20discuter%20de%20mon%20projet%20de%20site%20web%20pour%20mon%20salon.%0A%0AJe%20comprends%20qu'il%20s'agit%20d'une%20discussion%20de%20projet%20sans%20engagement.%0A%0AInformations%20%3A%0A%0ANom%20du%20salon%20%3A%0ANom%20%3A%0AT%C3%A9l%C3%A9phone%20%3A%0AVille%20%3A%0A%0AMerci%20et%20au%20plaisir%20d'%C3%A9changer%20avec%20vous." class="service-cta">
+            Discuter de votre projet
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <p class="service-note">Engagement minimum de 6 mois.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="block surface">
+    <div class="container">
+      <div class="lead" style="max-width:42rem;">
+        <p class="eyebrow">Processus</p>
+        <h2 class="h2">Simple, structuré, bien taillé.</h2>
+        <p style="margin-top:1rem; color:var(--muted-foreground);">5 étapes claires pour établir votre présence en ligne.</p>
+      </div>
+      <ol class="process-grid">
+        <li class="process-step"><div class="process-top"><span class="process-num">01</span><span class="process-line"></span></div><h3 class="process-title">Discussion du projet</h3><p class="process-desc">On échange par courriel pour planifier une rencontre vidéo afin de discuter de votre projet et répondre à vos questions.</p></li>
+        <li class="process-step"><div class="process-top"><span class="process-num">02</span><span class="process-line"></span></div><h3 class="process-title">Envoi des préférences</h3><p class="process-desc">Vous nous transmettez votre logo, vos photos, vos services, vos préférences de branding, vos horaires, vos coordonnées et toute autre information pertinente concernant votre salon.</p></li>
+        <li class="process-step"><div class="process-top"><span class="process-num">03</span><span class="process-line"></span></div><h3 class="process-title">Création &amp; personnalisation</h3><p class="process-desc">On conçoit un site fidèle à l'image de votre salon.</p></li>
+        <li class="process-step"><div class="process-top"><span class="process-num">04</span><span class="process-line"></span></div><h3 class="process-title">Validation avec vous</h3><p class="process-desc">On vous présente le site. On ajuste ensemble les derniers détails.</p></li>
+        <li class="process-step"><div class="process-top"><span class="process-num">05</span><span class="process-line"></span></div><h3 class="process-title">Mise en ligne</h3><p class="process-desc">Votre site est mis en ligne, protégé et accessible sous votre nom de domaine.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="block">
+    <div class="container">
+      <div class="why-head">
+        <p class="eyebrow">Pourquoi nous</p>
+        <h2 class="h2">L'expertise d'une agence,<br>la proximité d'un partenaire.</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span><h3 class="why-title">100% spécialisés barbiers</h3><p class="why-desc">Notre seul métier : les barbershops et salons masculins. Rien d'autre.</p></div>
+        <div class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg></span><h3 class="why-title">Image premium</h3><p class="why-desc">Un rendu masculin, élégant et professionnel — fidèle à l'identité de votre salon.</p></div>
+        <div class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg></span><h3 class="why-title">Mobile-first</h3><p class="why-desc">Pensé en priorité pour les mobiles, où sont la majorité de vos clients.</p></div>
+        <div class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17a2 2 0 0 0 2 2 2 2 0 0 0 2-2M7 11l3-3 4 4 3-3M3 12l4 4M14 8l3 3"/></svg></span><h3 class="why-title">Approche humaine</h3><p class="why-desc">Pas de jargon. On vous explique tout, simplement et clairement.</p></div>
+        <div class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3 class="why-title">Suivi personnalisé</h3><p class="why-desc">Un seul interlocuteur, de la première discussion à la mise en ligne.</p></div>
+        <div class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4M7.5 4.2a3 3 0 0 1 9 0 3 3 0 0 1 3.3 3.3 3 3 0 0 1 0 5 3 3 0 0 1-3.3 3.3 3 3 0 0 1-9 0 3 3 0 0 1-3.3-3.3 3 3 0 0 1 0-5 3 3 0 0 1 3.3-3.3z"/></svg></span><h3 class="why-title">Modifications incluses</h3><p class="why-desc">On ajuste jusqu'à ce que tout soit parfait. Sans frais surprise.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="realisations" class="block surface">
+    <div class="container">
+      <div class="section-head">
+        <div class="lead">
+          <p class="eyebrow">Directions visuelles</p>
+          <h2 class="h2">Trois styles, une seule exigence : votre identité.</h2>
+        </div>
+        <p class="aside">Que votre barbershop soit moderne, minimaliste ou vintage, nous adaptons le design à votre univers — sans le forcer dans un moule.</p>
+      </div>
+      <div class="portfolio-grid">
+        <figure class="portfolio-item">
+          <img src="https://votresalonweb.lovable.app/assets/portfolio-barber-CsnaQrQz.jpg" alt="Direction visuelle : Premium Modern Barbershop" loading="lazy" />
+          <div class="portfolio-grad"></div>
+          <figcaption class="portfolio-cap"><div><p class="portfolio-tag">Direction 01</p><p class="portfolio-name">Premium Modern Barbershop</p><p class="portfolio-type">Style sombre, accents dorés — luxe urbain masculin</p></div></figcaption>
+        </figure>
+        <figure class="portfolio-item">
+          <img src="https://votresalonweb.lovable.app/assets/portfolio-salon2-CNEzUuNP.jpg" alt="Direction visuelle : Modern Men's Salon" loading="lazy" />
+          <div class="portfolio-grad"></div>
+          <figcaption class="portfolio-cap"><div><p class="portfolio-tag">Direction 02</p><p class="portfolio-name">Modern Men's Salon</p><p class="portfolio-type">Style clair, minimal — élégance masculine épurée</p></div></figcaption>
+        </figure>
+        <figure class="portfolio-item">
+          <img src="https://votresalonweb.lovable.app/assets/portfolio-vintage-C-5S_3dV.jpg" alt="Direction visuelle : Vintage Barbershop" loading="lazy" />
+          <div class="portfolio-grad"></div>
+          <figcaption class="portfolio-cap"><div><p class="portfolio-tag">Direction 03</p><p class="portfolio-name">Vintage Barbershop</p><p class="portfolio-type">Inspiration classique, typographie vintage, tons chauds</p></div></figcaption>
+        </figure>
+      </div>
+      <p class="portfolio-foot">Une autre direction en tête ? On part toujours de votre identité — <a href="#contact">parlons-en</a>.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="block surface" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="faq-wrap">
+        <div class="faq-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="h2">Vos questions, nos réponses.</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open"><button class="faq-q" onclick="toggleFaq(this)"><span>Combien de temps prend la création d'un site ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>En général, votre site est livré et mis en ligne en moins de 2 semaines. Le délai exact dépend du nombre de pages et de la complexité des fonctionnalités choisies.</p></div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Est-ce que le site fonctionne bien sur mobile ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>Absolument. Chaque site est pensé mobile-first. La majorité de vos clients vous découvrent depuis leur téléphone — nous veillons à ce que l'expérience soit parfaite partout.</p></div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Puis-je intégrer la réservation en ligne ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>Oui, c'est notre offre principale. Nous intégrons directement Fresha, Setmore ou tout autre système de réservation que vous utilisez déjà.</p></div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Est-ce que vous faites les modifications après la mise en ligne ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>Oui. Les petites modifications sont incluses pendant les 30 jours suivant la livraison. Pour des évolutions plus importantes, nous proposons un forfait de maintenance simple.</p></div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Est-ce que je peux connecter mon propre nom de domaine ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>Bien sûr. Nous vous accompagnons pour connecter votre domaine existant ou en acheter un nouveau. La configuration est entièrement prise en charge.</p></div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Est-ce que vous offrez de la publicité ou du marketing ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>Non. Nous sommes spécialisés uniquement dans la création de sites web, la personnalisation, l'hébergement et l'intégration de la réservation en ligne. Pas de gestion de pub ni de réseaux sociaux.</p></div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Comment vous contacter ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>Tout passe par courriel à contact@votresalonweb.ca. C'est plus simple pour garder une trace écrite, et nous répondons rapidement.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="cta-inner">
+      <p class="eyebrow">Prêt à passer à l'étape suivante ?</p>
+      <h2 class="cta-title">Donnons à votre barbershop la présence web qu'il mérite.</h2>
+      <p class="cta-desc">Écrivez-nous quelques mots sur votre salon et votre projet. Nous vous répondons rapidement, par courriel, sans engagement.</p>
+      <div class="cta-actions">
+        <a href="mailto:contact@votresalonweb.ca?subject=Consultation%20sans%20frais%20-%20Votre%20Salon%20Web&body=Bonjour%2C%0A%0AJe%20souhaite%20obtenir%20une%20consultation%20sans%20frais%20afin%20de%20discuter%20de%20mon%20projet%20de%20site%20web%20pour%20mon%20salon.%0A%0AJe%20comprends%20qu'il%20s'agit%20d'une%20discussion%20de%20projet%20sans%20engagement.%0A%0AInformations%20%3A%0A%0ANom%20du%20salon%20%3A%0ANom%20%3A%0AT%C3%A9l%C3%A9phone%20%3A%0AVille%20%3A%0A%0AMerci%20et%20au%20plaisir%20d'%C3%A9changer%20avec%20vous." class="btn-primary">
+          Discuter de votre projet
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="mailto:contact@votresalonweb.ca" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+          contact@votresalonweb.ca
+        </a>
+      </div>
+      <p class="cta-note">Toutes les discussions se font par courriel — clair, simple, sans pression.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-brand-mark">V</span>
+          <div>
+            <p class="footer-brand-name">Votre Salon Web</p>
+            <p class="footer-brand-sub">Sites web pour barbiers</p>
+          </div>
+        </div>
+        <nav class="footer-nav">
+          <a href="#services">Services</a>
+          <a href="#process">Processus</a>
+          <a href="#realisations">Réalisations</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a href="mailto:contact@votresalonweb.ca" class="footer-email">contact@votresalonweb.ca</a>
+      </div>
+      <div class="footer-hairline"></div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Votre Salon Web. Tous droits réservés.</p>
+        <p>Agence spécialisée pour barbiers &amp; salons masculins.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const header = document.getElementById('site-header');
+    function onScroll() { header.classList.toggle('scrolled', window.scrollY > 12); }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Mobile menu
+    function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('open'); }
+    function closeMenu() { document.getElementById('mobile-menu').classList.remove('open'); }
+
+    // FAQ accordion (one open at a time, first open by default)
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
